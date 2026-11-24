@@ -1,0 +1,12 @@
+[package]
+name = "firm-browser-tests"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+firm_core = { path = "../../firm_core" }
+firm_lang = { path = "../../firm_lang" }

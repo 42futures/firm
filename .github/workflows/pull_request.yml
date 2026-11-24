@@ -13,3 +13,36 @@ jobs:
           submodules: true
       - name: Run tests
         run: cargo test
+
+  browser:
+    name: Browser workspaces
+    runs-on: ubuntu-latest
+    env:
+      CC_wasm32_unknown_unknown: clang
+      AR_wasm32_unknown_unknown: llvm-ar
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/browser/package-lock.json
+      - name: Install toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm
+          rustup target add wasm32-unknown-unknown
+          cargo install wasm-bindgen-cli --version 0.2.104 --locked
+      - name: Build browser fixture
+        run: |
+          cargo build --locked -p firm-browser-tests --target wasm32-unknown-unknown
+          wasm-bindgen --target web --out-dir target/browser target/wasm32-unknown-unknown/debug/firm_browser_tests.wasm
+      - name: Run browser checks
+        working-directory: tests/browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium firefox webkit
+          npm test

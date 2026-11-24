@@ -8,7 +8,7 @@ repository = "https://github.com/42futures/firm"
 
 [dependencies]
 firm_core = { path = "../firm_core" }
-tree-sitter = "0.25.8"
+tree-sitter = "0.27"
 tree-sitter-firm = { path = "../tree-sitter-firm" }
 
 log = "0.4.27"
