@@ -61,6 +61,6 @@ Contributions are welcome. Please feel free to submit an issue or pull request.
 
 ## License
 
-Firm is licensed under AGPL-v3. That means you can use and extend Firm freely. If you build commercial extensions or services on top of Firm, those must also be open source under AGPL-v3.
+Firm is licensed under MIT.
 
 See [LICENSE](LICENSE) for full details.
